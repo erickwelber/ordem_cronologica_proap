@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "7e8b5253730d66ec40d6",
   "position": {
     "x": 2.2737367544323206E-13,
@@ -23,11 +23,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Valor Pago em Atraso"
+                  "Property": "VG Valor Pago em Atraso"
                 }
               },
               "queryRef": "Medidas.Valor Pago em Atraso",
-              "nativeQueryRef": "Valor Pago em Atraso"
+              "nativeQueryRef": "VG Valor Pago em Atraso"
             }
           ]
         }
@@ -42,7 +42,7 @@
                     "Entity": "Medidas"
                   }
                 },
-                "Property": "Valor Pago em Atraso"
+                "Property": "VG Valor Pago em Atraso"
               }
             },
             "direction": "Descending"

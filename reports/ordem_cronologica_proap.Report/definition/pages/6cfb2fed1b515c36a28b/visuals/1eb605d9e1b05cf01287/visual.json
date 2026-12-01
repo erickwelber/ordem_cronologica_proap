@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "1eb605d9e1b05cf01287",
+  "position": {
+    "x": 225.69196093163029,
+    "y": 62.72727272727272,
+    "z": 19000,
+    "height": 73.636363636363626,
+    "width": 199.99999999999991,
+    "tabOrder": 21000
+  },
+  "visualGroup": {
+    "displayName": "card_pagos_antes_do_vencimento",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

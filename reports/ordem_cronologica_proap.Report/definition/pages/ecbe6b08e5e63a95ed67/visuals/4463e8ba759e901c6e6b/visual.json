@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "4463e8ba759e901c6e6b",
   "position": {
     "x": 1066.2624744818581,
@@ -380,7 +380,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'16d3dcf71766a8b72520'"
+                  "Value": "''"
                 }
               }
             }
@@ -664,5 +664,6 @@
     },
     "drillFilterOtherVisuals": true
   },
+  "isHidden": true,
   "howCreated": "InsertVisualButton"
 }

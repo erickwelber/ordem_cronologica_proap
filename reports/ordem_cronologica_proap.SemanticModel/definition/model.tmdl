@@ -23,6 +23,17 @@ ref table LocalDateTable_d1d7ae91-bde0-49ce-b57a-1457a16a2147
 ref table LocalDateTable_1e5b85e2-dde6-4359-89d0-1217ef9c754a
 ref table LocalDateTable_361dc1b3-c7f6-48d1-b6eb-62f7ba0ae7ac
 ref table dFaixas
+ref table LocalDateTable_368786e1-c29f-44c2-8c5a-60f6ee3f1077
+ref table LocalDateTable_d4f6b756-c750-4062-94a6-b4c467b97d68
+ref table LocalDateTable_2b0efcfa-3fa3-4686-b76c-9bb23ddd3d9f
+ref table LocalDateTable_a8adfbf5-df17-4fed-96f9-0f2b225dd8c3
+ref table LocalDateTable_0958cc6f-ca04-449e-8ae2-d50aea3fb96e
+ref table LocalDateTable_6f0c38d4-e282-4e73-9fce-ff586a7095c1
+ref table LocalDateTable_30eaf562-c7b5-47a3-8270-99d33f574cf7
+ref table LocalDateTable_d2470548-9c1f-4d8a-b80a-7745a0a485d7
+ref table LocalDateTable_ffaae4fc-3d5b-4af1-b03f-2221c98a1dbf
+ref table LocalDateTable_4ac850d1-201f-4f77-b39e-0f1debb544f9
+ref table LocalDateTable_9e72eda9-d135-4b5a-9dc7-84e1a7704be8
 
 ref cultureInfo pt-BR
 

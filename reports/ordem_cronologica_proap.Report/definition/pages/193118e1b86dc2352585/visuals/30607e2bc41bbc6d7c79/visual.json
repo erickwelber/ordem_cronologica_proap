@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "30607e2bc41bbc6d7c79",
+  "position": {
+    "x": 853.40646130728749,
+    "y": 62.72727272727272,
+    "z": 25000,
+    "height": 73.636363636363626,
+    "width": 199.99999999999989,
+    "tabOrder": 23000
+  },
+  "visualGroup": {
+    "displayName": "card_criticos_(>60dias)",
+    "groupMode": "ScaleMode"
+  }
+}

@@ -31,11 +31,14 @@ table Medidas
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: fca861b2-9c26-4d64-b514-1bd08c00964a
 
-	measure 'Valor Pago em Atraso' =
+	measure 'VG Valor Pago em Atraso' =
 			
-			CALCULATE (
-			    [Valor Total Pago],
-			    KEEPFILTERS ( 'fato_ordem_cronologica'[compromisso_dia_pagamento] > 'fato_ordem_cronologica'[compromisso_dia_vencimento] )
+			COALESCE (
+			    CALCULATE (
+			        [Valor Total Pago],
+			        KEEPFILTERS ( 'fato_ordem_cronologica'[compromisso_dia_pagamento] > 'fato_ordem_cronologica'[compromisso_dia_vencimento] )
+			    ),
+			    " "
 			)
 		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
 		lineageTag: 56b777f4-88f4-4e9c-9182-413ac9042078
@@ -245,6 +248,207 @@ table Medidas
 			    "#D64545"
 			)
 		lineageTag: 826aec7b-c922-45f8-b0bb-c7af9181c3c2
+
+	measure 'PV Total Documentos' = DISTINCTCOUNT(fato_ordem_cronologica[documento_habil])
+		formatString: 0
+		lineageTag: e9f30a82-6f4c-4c86-8d59-dfaaa02c62e3
+
+	measure 'PV Docs Antes Vencimento' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(fato_ordem_cronologica[documento_habil]),
+			    fato_ordem_cronologica[Dias Atraso] < 0
+			)
+		formatString: #,0
+		lineageTag: a6e776a9-1d01-4bf4-b388-193da75a2f5b
+
+	measure 'PV Docs No Dia Vencimento' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(fato_ordem_cronologica[documento_habil]),
+			    fato_ordem_cronologica[Dias Atraso] = 0
+			)
+		formatString: #,0
+		lineageTag: 3f5da2e2-54ee-434a-95e4-a82e6c0c59f9
+
+	measure 'PV Docs Ate Vencimento' = [PV Docs Antes Vencimento] + [PV Docs No Dia Vencimento]
+		formatString: 0
+		lineageTag: bc21d3e5-a15d-4e72-8672-b0aedd229c51
+
+	measure 'PV Docs Apos Vencimento' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(fato_ordem_cronologica[documento_habil]),
+			    fato_ordem_cronologica[Dias Atraso] > 0
+			)
+		formatString: #,0
+		lineageTag: 52e5eef6-3984-49c6-93c2-eb68632141aa
+
+	measure 'PV Docs Criticos' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(fato_ordem_cronologica[documento_habil]),
+			    fato_ordem_cronologica[Dias Atraso] > 60
+			)
+		formatString: 0
+		lineageTag: f01900d6-da47-424f-86c9-8a63f6c9fbfc
+
+	measure 'PV Pct Ate Vencimento' = DIVIDE([PV Docs Ate Vencimento], [PV Total Documentos], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 50a88cbc-e041-4811-8385-625ee7efd1f2
+
+	measure 'PV Subtitulo Ate Vencimento' = FORMAT([PV Docs Ate Vencimento], "#,##0") & " documentos"
+		lineageTag: a2b39b43-9f3f-4406-b423-bddaf9ffcea7
+
+	measure 'PV Subtitulo Antes Vencimento' = FORMAT(DIVIDE([PV Docs Antes Vencimento], [PV Total Documentos], 0), "0.0%") & " dos documentos"
+		lineageTag: d0eabb53-172d-48b9-870d-09384bd72766
+
+	measure 'PV Subtitulo No Dia Vencimento' = FORMAT(DIVIDE([PV Docs No Dia Vencimento], [PV Total Documentos], 0), "0.0%") & " dos documentos"
+		lineageTag: cceb65de-559c-470e-98e2-849e8a4d5785
+
+	measure 'PV Valor Apos Vencimento' =
+			
+			CALCULATE(
+			    SUM(fato_ordem_cronologica[saldo_moeda_origem]),
+			    fato_ordem_cronologica[Dias Atraso] > 0
+			)
+		lineageTag: a3ee46a4-75fb-4143-b3da-9d9010f3b347
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'PV Atraso Medio Dias' =
+			
+			AVERAGEX(
+			    FILTER(
+			        VALUES(fato_ordem_cronologica[documento_habil]),
+			        CALCULATE(MAX(fato_ordem_cronologica[Dias Atraso])) > 0
+			    ),
+			    CALCULATE(MAX(fato_ordem_cronologica[Dias Atraso]))
+			)
+		lineageTag: 0fb0b5cf-c25d-4ed1-b3bd-7a8a7ad5b584
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'PV Subtitulo Apos Vencimento' =
+			
+			"R$ " & FORMAT(DIVIDE([PV Valor Apos Vencimento], 1000000), "0.0") & " Mi · atraso médio " & FORMAT([PV Atraso Medio Dias], "0.0") & " dias"
+		lineageTag: 2e02affc-7d6f-4676-ad3f-4f02958c7c96
+
+	measure 'PV Subtitulo Criticos' = FORMAT(DIVIDE([PV Docs Criticos], [PV Total Documentos], 0), "0.0%") & " dos pagamentos"
+		lineageTag: e5177416-15e0-4c92-adb1-1cebebc22fa7
+
+	measure 'PV Qtd Documentos' = DISTINCTCOUNT(fato_ordem_cronologica[documento_habil])
+		formatString: #,0
+		lineageTag: 9dda0772-428f-46cb-8784-f5b02e912832
+
+	measure 'PV Pct Ate Vencimento Inteiro' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        DISTINCTCOUNT(fato_ordem_cronologica[documento_habil]),
+			        fato_ordem_cronologica[Dias Atraso] <= 0
+			    ),
+			    DISTINCTCOUNT(fato_ordem_cronologica[documento_habil]),
+			    0
+			)
+		lineageTag: 23551d29-3c38-4bff-9462-7456455be54a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'PV Cor Barra Tempo Medio' =
+			
+			VAR Media = [PV Tempo Medio Pagamento]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    Media <= 30, "#0B9E13",  // Verde: No prazo · até 30 dias
+			    Media <= 60, "#F5A623",  // Amarelo: Atenção · 31 a 60 dias
+			    "#D64541"                // Vermelho: Crítico · mais de 60 dias
+			)
+		lineageTag: 2b132037-09b5-44e9-9ca9-520a1ace086a
+
+	measure 'PV Pct Pontualidade' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        DISTINCTCOUNT(fato_ordem_cronologica[documento_habil]),
+			        fato_ordem_cronologica[Dias Atraso] <= 0
+			    ),
+			    DISTINCTCOUNT(fato_ordem_cronologica[documento_habil]),
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: bdb35dc8-2be1-459c-a46a-ea293cd627aa
+
+	measure 'PV Cor Coluna Pontualidade' =
+			
+			VAR Pct = [PV Pct Pontualidade]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    Pct >= 0.95, "#0B9E13",  // Verde: >= 95%
+			    Pct >= 0.85, "#F5A623",  // Amarelo: 85% a 95%
+			    "#D64541"                // Vermelho: < 85%
+			)
+		lineageTag: 79139f24-5e1c-47a1-b523-0f19eab90e2d
+
+	measure 'PV VALOR' = SUM(fato_ordem_cronologica[saldo_moeda_origem])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: a2d04375-7344-44f1-9bbc-a8756a0ee5fe
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'PV Cor Fundo Dias' =
+			
+			IF(MAX(fato_ordem_cronologica[PV Dias]) > 60, "#4A1C1C", BLANK())
+		lineageTag: d2ff3e62-d046-47c1-b1e9-898adbe85528
+
+	measure 'CF Qtd Pagamentos' = DISTINCTCOUNT(fato_ordem_cronologica[documento_habil])
+		formatString: #,0
+		lineageTag: 3075a8b4-8042-4a3c-975b-69de5c187286
+
+	measure 'CF Valor Total Pago' = SUM(fato_ordem_cronologica[saldo_moeda_origem])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: a2707ea2-4893-49f1-8652-84b604d0b506
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'CF Tempo Medio Fornecedor' = AVERAGE(fato_ordem_cronologica[CF TEMPO PAGAMENTO DIAS])
+		lineageTag: 2b0072f0-202e-483b-b057-d27148d280b8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CF Pct No Prazo 30d' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        DISTINCTCOUNT(fato_ordem_cronologica[documento_habil]),
+			        fato_ordem_cronologica[CF TEMPO PAGAMENTO DIAS] <= 30
+			    ),
+			    [Qtd Pagamentos],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e0347de1-38ff-475b-89d3-5e867563ea26
+
+	measure 'CF Pct Ate Vencimento Fornecedor' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        DISTINCTCOUNT(fato_ordem_cronologica[documento_habil]),
+			        fato_ordem_cronologica[Dias Atraso] <= 0
+			    ),
+			    [Qtd Pagamentos],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 459b9bf3-b394-4525-8e33-cda21ea5ce61
+
+	measure 'TG Valor Bruto' = SUM(fato_ordem_cronologica[saldo_moeda_origem])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: fa6d276c-8a34-4024-8240-0bcc7dea3cab
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
 
 	column Column
 		formatString: 0

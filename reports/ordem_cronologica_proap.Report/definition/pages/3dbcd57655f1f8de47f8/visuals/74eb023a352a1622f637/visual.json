@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "74eb023a352a1622f637",
+  "position": {
+    "x": 1062.6446280991731,
+    "y": 62.72727272727272,
+    "z": 14000,
+    "height": 73.636363636363626,
+    "width": 200.00000000000023,
+    "tabOrder": 26000
+  },
+  "visualGroup": {
+    "displayName": "card_valor_em_atraso",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

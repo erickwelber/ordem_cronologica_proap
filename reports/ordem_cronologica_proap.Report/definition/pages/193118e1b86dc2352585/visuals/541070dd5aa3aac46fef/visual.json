@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "541070dd5aa3aac46fef",
+  "position": {
+    "x": 16.159600997506235,
+    "y": 676.0099750623441,
+    "z": 26000,
+    "height": 35.012468827930171,
+    "width": 445,
+    "tabOrder": 25000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "🟢 No prazo · até 30 dias 🟡 Atenção · 31 a 60 dias 🔴 Crítico · mais de 60 dias",
+                    "textStyle": {
+                      "fontSize": "9pt"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "center"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

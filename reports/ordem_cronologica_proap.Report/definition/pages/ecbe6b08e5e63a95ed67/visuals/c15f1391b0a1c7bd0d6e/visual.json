@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "c15f1391b0a1c7bd0d6e",
   "position": {
     "x": 1175.252373471757,
@@ -380,7 +380,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'64688769739ee068e2ba'"
+                  "Value": "'f66bb3a799a148440c23'"
                 }
               }
             }

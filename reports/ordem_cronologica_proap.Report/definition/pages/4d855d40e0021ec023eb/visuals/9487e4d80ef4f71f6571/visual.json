@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "9487e4d80ef4f71f6571",
   "position": {
     "x": 17.057356608478802,
     "y": 228.0299251870324,
-    "z": 31007,
+    "z": 35000,
     "height": 193.91521197007481,
     "width": 950.72319201995015,
-    "tabOrder": 27007
+    "tabOrder": 31000
   },
   "visual": {
     "visualType": "lineClusteredColumnComboChart",
@@ -319,7 +319,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'INDICADOR DA DISTRIUIÇÃO PERCENTUAL POR FAIXA DE INTERVALOR'"
+                  "Value": "'INDICADOR DA DISTRIUIÇÃO PERCENTUAL POR FAIXA DE INTERVALO'"
                 }
               }
             },

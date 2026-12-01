@@ -1,10 +1,10 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "6cbbe6c0121db8d06cc1",
   "position": {
     "x": 936.76752498690882,
     "y": 9.13530496550782,
-    "z": 16000,
+    "z": 14000,
     "height": 36.36363636363636,
     "width": 120,
     "tabOrder": 16000
@@ -217,7 +217,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'16d3dcf71766a8b72520'"
+                  "Value": "'6cfb2fed1b515c36a28b'"
                 }
               }
             }

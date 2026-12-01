@@ -39,6 +39,9 @@
       }
     ]
   },
+  "publicCustomVisuals": [
+    "textSearchSlicerF85E2E78BE4A4D7D9F99ED75B5D71C85"
+  ],
   "resourcePackages": [
     {
       "name": "SharedResources",
@@ -63,6 +66,21 @@
         {
           "name": "Home8805986245955882.svg",
           "path": "Home8805986245955882.svg",
+          "type": "Image"
+        },
+        {
+          "name": "ifba_reitoria_800x800_gradient5502878745568158.png",
+          "path": "ifba_reitoria_800x800_gradient5502878745568158.png",
+          "type": "Image"
+        },
+        {
+          "name": "loading-arrow7542702385328397.png",
+          "path": "loading-arrow7542702385328397.png",
+          "type": "Image"
+        },
+        {
+          "name": "Logo_OrcaMAIS04352271283048026.svg",
+          "path": "Logo_OrcaMAIS04352271283048026.svg",
           "type": "Image"
         }
       ]

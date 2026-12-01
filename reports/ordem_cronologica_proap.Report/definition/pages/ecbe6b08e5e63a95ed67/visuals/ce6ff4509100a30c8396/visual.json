@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "ce6ff4509100a30c8396",
   "position": {
     "x": 976.69231793369727,
@@ -555,6 +555,11 @@
           }
         }
       ]
+    },
+    "syncGroup": {
+      "groupName": "dh_credor",
+      "fieldChanges": true,
+      "filterChanges": true
     },
     "drillFilterOtherVisuals": true
   }
